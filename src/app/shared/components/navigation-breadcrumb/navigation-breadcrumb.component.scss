@@ -1,0 +1,90 @@
+.navigation-breadcrumb {
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0;
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__back-button-container {
+    .navigation-breadcrumb__back-button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+      background: white;
+      border-radius: 8px;
+      padding: 0.75rem 1.5rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      
+      @media (max-width: 768px) {
+        padding: 0.75rem;
+      }
+
+      &:hover {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+        color: #374151;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      }
+    }
+  }
+
+  &__back-text {
+    font-size: 0.875rem !important;
+    font-weight: 500;
+  }
+
+  &__back-icon {
+    font-size: 0.875rem !important;
+  }
+
+  &__breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #6b7280;
+    font-size: 0.875rem;
+  }
+
+  &__breadcrumb-item {
+    color: #9ca3af;
+
+    &--active {
+      color: #374151;
+      font-weight: 500;
+    }
+
+    &--clickable {
+      cursor: pointer;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #374151;
+      }
+    }
+  }
+
+  &__breadcrumb-separator {
+    font-size: 0.75rem;
+    color: #d1d5db;
+  }
+
+  // Override PrimeNG button styles
+  :host ::ng-deep .p-button {
+    color: inherit;
+    border: none;
+    background: transparent;
+    padding: 0;
+    min-width: auto;
+    font-size: 0.875rem !important;
+    
+    i, .navigation-breadcrumb__back-text {
+      font-size: 0.875rem !important;
+    }
+  }
+}

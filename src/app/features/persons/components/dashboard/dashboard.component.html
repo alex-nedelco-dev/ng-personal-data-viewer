@@ -1,0 +1,91 @@
+<!-- Statistics Section -->
+<div class="dashboard__stats">
+  @for (stat of statistics; track stat.label) {
+    <div class="dashboard__stat-card">
+      <div class="dashboard__stat-number">{{ stat.value }}</div>
+      <div class="dashboard__stat-label">{{ stat.label }}</div>
+    </div>
+  }
+</div>
+
+<div class="dashboard__card">
+  <p-table
+    #dt
+    [value]="filteredPersons"
+    dataKey="id"
+    [rows]="10"
+    [rowsPerPageOptions]="!isMobile ? [5, 10, 25, 50] : undefined"
+    [loading]="loading"
+    [paginator]="true"
+    [globalFilterFields]="['name', 'pii.email', 'pii.phone_number', 'pii.address']"
+    [tableStyle]="{ 'width': '100%', 'table-layout': 'fixed' }"
+    [paginatorDropdownAppendTo]="'body'"
+    styleClass="persons-table">
+    
+    
+    <ng-template #header>
+      <tr class="persons-table__header-row">
+        @for (column of columns; track column.field) {
+          <th 
+            [style.width]="column.width"
+            class="persons-table__header-cell">
+            {{ column.header }}
+          </th>
+        }
+      </tr>
+      <tr class="persons-table__filter-row">
+        @for (column of columns; track column.field) {
+          <th class="persons-table__filter-cell">
+            @if (column.filterType === 'text') {
+              <p-columnFilter 
+                [type]="column.filterType" 
+                [field]="column.filterField" 
+                [placeholder]="column.filterPlaceholder" 
+                [ariaLabel]="'Filter ' + column.header" 
+                filterOn="input"
+                styleClass="persons-table__text-filter">
+              </p-columnFilter>
+            } @else if (column.filterType === 'multiselect') {
+              <div class="persons-table__multiselect-filter">
+                <p-multiSelect 
+                  [ngModel]="getFilterValue(column.field)" 
+                  [options]="getFilterOptions(column.filterField)" 
+                  [placeholder]="column.filterPlaceholder" 
+                  (onChange)="onFilterChange(column.field, $event.value)" 
+                  optionLabel="label" 
+                  [panelStyle]="{ minWidth: '16rem' }"
+                  appendTo="body"
+                  styleClass="persons-table__multiselect">
+                </p-multiSelect>
+              </div>
+            }
+          </th>
+        }
+      </tr>
+    </ng-template>
+    
+    <ng-template #body let-person>
+      <tr class="persons-table__body-row">
+        @for (column of columns; track column.field) {
+          <td 
+            [style.width]="column.width"
+            class="persons-table__body-cell">
+            <app-table-cell
+              [config]="{ dataType: column.dataType || 'text', field: column.field }"
+              [person]="person"
+              (viewClick)="onViewPerson($event)">
+            </app-table-cell>
+          </td>
+        }
+      </tr>
+    </ng-template>
+    
+    <ng-template #emptymessage>
+      <tr class="persons-table__empty-row">
+        <td [attr.colspan]="columns.length" class="persons-table__empty-cell">
+          No persons found.
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

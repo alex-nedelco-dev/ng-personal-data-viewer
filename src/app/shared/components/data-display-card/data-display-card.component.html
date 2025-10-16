@@ -1,0 +1,36 @@
+<div class="data-display-card">
+  <div class="data-display-card__header">
+    <div class="data-display-card__title">
+      <i [class]="config.icon"></i>
+      <h3>{{ config.title }}</h3>
+    </div>
+    <div class="data-display-card__badge">{{ config.badge }}</div>
+  </div>
+  
+  <div class="data-display-card__content">
+    @for (section of config.sections; track section.type; let isLast = $last) {
+      <div class="data-display-card__section">
+        <div class="data-display-card__section-header">
+          <div class="data-display-card__section-type">
+            <i [class]="section.icon"></i>
+            <span>{{ section.label }}</span>
+          </div>
+          <div class="data-display-card__section-count">{{ section.count }} {{ section.unit }}</div>
+        </div>
+        <div class="data-display-card__section-items">
+          @for (item of section.items; track item) {
+            <div class="data-display-card__item">
+              <span class="data-display-card__item-value">{{ item }}</span>
+              @if (config.showCopyButton) {
+                <i class="pi pi-copy data-display-card__copy-icon" (click)="onCopyClick(item)"></i>
+              }
+            </div>
+          }
+        </div>
+      </div>
+      @if (!isLast) {
+        <div class="data-display-card__divider"></div>
+      }
+    }
+  </div>
+</div>

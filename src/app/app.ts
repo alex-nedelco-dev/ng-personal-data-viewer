@@ -7,5 +7,5 @@ import { Component, signal } from '@angular/core';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('personal-data-viewer');
+  protected readonly title = signal('Personal Data Viewer');
 }

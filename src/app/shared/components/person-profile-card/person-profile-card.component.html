@@ -1,0 +1,15 @@
+<div class="person-profile-card">
+  <div class="person-profile-card__background"></div>
+  <div class="person-profile-card__content">
+    <div class="person-profile-card__info">
+      <h1 class="person-profile-card__name">{{ profile.name }}</h1>
+      @if (showEmail && profile.email) {
+        <p class="person-profile-card__email">
+          <i class="pi pi-envelope"></i>
+          {{ profile.email }}
+        </p>
+      }
+      <app-stat-card [stats]="profile.stats" variant="grid"></app-stat-card>
+    </div>
+  </div>
+</div>

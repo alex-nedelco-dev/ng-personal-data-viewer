@@ -1,0 +1,63 @@
+<div class="person-card">
+  <div class="person-avatar">
+    <img 
+      [src]="getAvatarUrl()" 
+      [alt]="person.name"
+      class="avatar-image"
+      (error)="$event.target.src = getAvatarUrl()"
+    >
+  </div>
+  
+  <div class="person-info">
+    <h3 class="person-name">{{ person.name }}</h3>
+    @if (person.pii['email'] && person.pii['email'].length > 0) {
+      <p class="person-email">{{ person.pii['email'][0] }}</p>
+    }
+    
+    <div class="pii-summary">
+      <span class="pii-count">{{ getPIICount() }} PII items</span>
+      <span class="data-sources-count">{{ getDataSourcesCount() }} sources</span>
+    </div>
+    
+    @if (getPIIKeys().length > 0) {
+      <div class="person-tags">
+        @for (key of getPIIKeys().slice(0, 3); track key) {
+          <span class="tag">
+            {{ formatPIIKey(key) }}
+          </span>
+        }
+        @if (getPIIKeys().length > 3) {
+          <span class="tag-more">
+            +{{ getPIIKeys().length - 3 }} more
+          </span>
+        }
+      </div>
+    }
+  </div>
+  
+  @if (showActions) {
+    <div class="person-actions">
+    <button 
+      class="action-button view-button"
+      (click)="onViewDetails()"
+      title="View Details"
+    >
+      👁️
+    </button>
+    <button 
+      class="action-button edit-button"
+      (click)="onEditPerson()"
+      title="Edit Person"
+    >
+      ✏️
+    </button>
+    <button 
+      class="action-button delete-button"
+      (click)="onDeletePerson()"
+      title="Delete Person"
+    >
+      🗑️
+    </button>
+    </div>
+  }
+</div>

@@ -1,0 +1,33 @@
+<div class="navigation-breadcrumb">
+  <div class="navigation-breadcrumb__container">
+    @if (showBackButton) {
+      <div class="navigation-breadcrumb__back-button-container">
+        <p-button 
+          [text]="true" 
+          severity="secondary"
+          (onClick)="onBackButtonClick()"
+          styleClass="navigation-breadcrumb__back-button">
+          <i class="pi pi-chevron-left navigation-breadcrumb__back-icon"></i>
+          @if (!isMobile) {
+            <span class="navigation-breadcrumb__back-text">{{ backButtonText }}</span>
+          }
+        </p-button>
+      </div>
+    }
+    
+    <div class="navigation-breadcrumb__breadcrumb">
+      @for (item of breadcrumbItems; track item.label; let isLast = $last) {
+        <span 
+          class="navigation-breadcrumb__breadcrumb-item"
+          [class.navigation-breadcrumb__breadcrumb-item--active]="item.isActive"
+          [class.navigation-breadcrumb__breadcrumb-item--clickable]="item.route && !item.isActive"
+          (click)="onBreadcrumbItemClick(item)">
+          {{ item.label }}
+        </span>
+        @if (!isLast) {
+          <i class="pi pi-chevron-right navigation-breadcrumb__breadcrumb-separator"></i>
+        }
+      }
+    </div>
+  </div>
+</div>

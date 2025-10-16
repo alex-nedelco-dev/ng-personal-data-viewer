@@ -1,0 +1,63 @@
+<div class="person-details">
+  <!-- Loading State -->
+  @if (isLoading) {
+    <div class="loading-container">
+      <div class="loading-spinner">
+        <p-progressSpinner [style]="{width: '60px', height: '60px'}"></p-progressSpinner>
+      </div>
+      <h3>Loading person details...</h3>
+      <p>Please wait while we fetch the information</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error && !isLoading) {
+    <div class="error-container">
+      <div class="error-icon">
+        <i class="pi pi-exclamation-triangle"></i>
+      </div>
+      <h3>Oops! Something went wrong</h3>
+      <p>{{ error }}</p>
+      <p-button 
+        label="Try Again" 
+        icon="pi pi-refresh" 
+        (onClick)="onRetry()"
+        severity="secondary"
+        size="large">
+      </p-button>
+    </div>
+  }
+
+  <!-- Person Details -->
+  @if (!isLoading && !error && person) {
+    <div class="person-details-content">
+      <!-- Navigation Section -->
+      <app-navigation-breadcrumb
+        [breadcrumbItems]="breadcrumbItems"
+        (backClick)="onBackToDashboard()"
+        (breadcrumbClick)="onBreadcrumbClick($event)">
+      </app-navigation-breadcrumb>
+
+      <!-- Hero Profile Section -->
+      @if (personProfile) {
+        <app-person-profile-card [profile]="personProfile"></app-person-profile-card>
+      }
+
+      <!-- Content Grid -->
+      <div class="content-grid">
+        <!-- PII Information Card -->
+        @if (piiConfig) {
+          <app-data-display-card 
+            [config]="piiConfig"
+            (copyClick)="copyToClipboard($event)">
+          </app-data-display-card>
+        }
+
+        <!-- Data Sources Card -->
+        @if (dataSourcesConfig) {
+          <app-data-display-card [config]="dataSourcesConfig"></app-data-display-card>
+        }
+      </div>
+    </div>
+  }
+</div>

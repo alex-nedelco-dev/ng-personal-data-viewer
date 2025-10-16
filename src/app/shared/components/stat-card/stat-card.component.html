@@ -1,0 +1,15 @@
+<div class="stat-card" [class.stat-card--horizontal]="variant === 'horizontal'">
+  @for (stat of stats; track stat.label) {
+    <div class="stat-card__item">
+      @if (showIcons && stat.icon) {
+        <div class="stat-card__icon">
+          <i [class]="stat.icon"></i>
+        </div>
+      }
+      <div class="stat-card__content">
+        <div class="stat-card__value">{{ stat.value }}</div>
+        <div class="stat-card__label">{{ stat.label }}</div>
+      </div>
+    </div>
+  }
+</div>

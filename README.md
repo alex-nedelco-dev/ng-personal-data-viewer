@@ -1,59 +1,262 @@
-# PersonalDataViewer
+# Personal Data Viewer
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.3.
+A modern Angular application for viewing and managing personal data with a focus on PII (Personally Identifiable Information) tracking and data source management.
 
-## Development server
+## 🚀 Features
 
-To start a local development server, run:
+- **Dashboard View**: Overview of all persons with statistics and filtering capabilities
+- **Person Details**: Detailed view of individual person data including PII items and data sources
+- **Advanced Filtering**: Multi-select filters for PII types and text search functionality
+- **Responsive Design**: Optimized for both desktop and mobile devices
+- **Modern UI**: Built with PrimeNG components and custom styling
+- **Data Visualization**: Color-coded PII tags and statistics cards
+
+## 🛠️ Tech Stack
+
+- **Angular 20+**: Latest Angular framework with standalone components
+- **PrimeNG**: UI component library for modern interfaces
+- **TypeScript**: Type-safe development
+- **SCSS**: Advanced styling with BEM methodology
+- **RxJS**: Reactive programming for data handling
+
+## 📋 Prerequisites
+
+Before running this project, make sure you have the following installed:
+
+- **Node.js** (v18 or higher)
+- **npm** (v9 or higher) or **yarn**
+- **Angular CLI** (v20 or higher)
+
+## 🚀 Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd personal-data-viewer
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+# or
+yarn install
+```
+
+### 3. Install Angular CLI (if not already installed)
+
+```bash
+npm install -g @angular/cli
+# or
+yarn global add @angular/cli
+```
+
+### 4. Run the Development Server
 
 ```bash
 ng serve
+# or
+npm start
+# or
+yarn start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The application will be available at `http://localhost:4200/`
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🏗️ Build for Production
 
 ```bash
-ng generate component component-name
+ng build --configuration production
+# or
+npm run build
+# or
+yarn build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The build artifacts will be stored in the `dist/` directory.
 
-```bash
-ng generate --help
+## 📁 Project Structure
+
+```
+src/
+├── app/
+│   ├── features/
+│   │   └── persons/
+│   │       ├── components/
+│   │       │   ├── dashboard/
+│   │       │   └── person-details/
+│   │       ├── persons.module.ts
+│   │       └── persons-routing.module.ts
+│   ├── shared/
+│   │   ├── components/
+│   │   │   ├── data-display-card/
+│   │   │   ├── navigation-breadcrumb/
+│   │   │   ├── person-card/
+│   │   │   ├── person-profile-card/
+│   │   │   ├── stat-card/
+│   │   │   └── table-cell/
+│   │   ├── models/
+│   │   │   └── person.model.ts
+│   │   ├── services/
+│   │   │   ├── person.service.ts
+│   │   │   └── utils.service.ts
+│   │   └── shared.module.ts
+│   ├── app.module.ts
+│   ├── app-routing.module.ts
+│   └── app.component.*
+├── assets/
+│   └── data/
+│       └── piis.json
+└── styles.scss
 ```
 
-## Building
+## 🎨 Key Components
 
-To build the project run:
+### Dashboard Component
+- Displays a table of all persons
+- Statistics overview (Total Persons, Total PII Items, Average Data Sources)
+- Advanced filtering with multi-select and text search
+- Responsive design with horizontal scroll on mobile
 
-```bash
-ng build
+### Person Details Component
+- Detailed view of individual person data
+- PII items organized by type with color-coded tags
+- Data sources grouped by category
+- Copy-to-clipboard functionality for PII values
+
+### Shared Components
+- **DataDisplayCard**: Reusable card for displaying structured data
+- **StatCard**: Statistics display component
+- **NavigationBreadcrumb**: Navigation with back button
+- **PersonProfileCard**: Person profile with statistics
+- **TableCell**: Dynamic table cell renderer
+
+## 🔧 Configuration
+
+### Table Columns
+Column configuration is managed in `table-columns.config.ts`:
+
+```typescript
+export const PERSONS_TABLE_COLUMNS: TableColumnConfig[] = [
+  {
+    field: 'name',
+    header: 'Name',
+    width: '200px',
+    filterType: 'text',
+    // ... other properties
+  },
+  // ... other columns
+];
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Data Source
+The application uses JSON data from `assets/data/piis.json`. The data structure includes:
 
-## Running unit tests
+```typescript
+interface Person {
+  id: number;
+  name: string;
+  pii: Record<string, string[]>;
+  dataSources: DataSources;
+}
+```
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## 📱 Responsive Design
+
+- **Desktop**: Fixed table layout with percentage-based column widths
+- **Mobile**: Horizontal scroll with minimum column widths to prevent overlap
+- **Breakpoint**: 768px for mobile/desktop switching
+
+## 🎯 Features in Detail
+
+### Filtering System
+- **Global Search**: Search across name and PII fields
+- **Column Filters**: Text input for names, multi-select for PII types
+- **Real-time Updates**: Filters apply immediately as you type/select
+
+### PII Management
+- **Color-coded Tags**: Different colors for different PII types
+- **Severity Levels**: Visual indication of PII sensitivity
+- **Copy Functionality**: Easy copying of PII values
+
+### Statistics
+- **Real-time Calculations**: Statistics update based on filtered data
+- **Visual Cards**: Clean display of key metrics
+- **Responsive Layout**: Adapts to screen size
+
+## 🚀 Development
+
+### Running Tests
 
 ```bash
 ng test
+# or
+npm test
+# or
+yarn test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### Code Linting
 
 ```bash
-ng e2e
+ng lint
+# or
+npm run lint
+# or
+yarn lint
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Building for Different Environments
 
-## Additional Resources
+```bash
+# Development build
+ng build --configuration development
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+# Production build
+ng build --configuration production
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🆘 Support
+
+If you encounter any issues or have questions:
+
+1. Check the [Issues](https://github.com/your-repo/issues) page
+2. Create a new issue with detailed information
+3. Include steps to reproduce any bugs
+
+## 🔮 Future Enhancements
+
+- [ ] Data export functionality (CSV, PDF)
+- [ ] Advanced analytics and reporting
+- [ ] User authentication and authorization
+- [ ] Real-time data updates
+- [ ] Dark mode theme
+- [ ] Accessibility improvements (WCAG compliance)
+- [ ] Unit and integration tests
+- [ ] Docker containerization
+- [ ] CI/CD pipeline setup
+
+## 📊 Performance Considerations
+
+- Lazy loading for feature modules
+- OnPush change detection strategy
+- Efficient data filtering and pagination
+- Optimized bundle size with tree shaking
+- Responsive images and assets
+
+---
+
+**Built with ❤️ using Angular and PrimeNG**

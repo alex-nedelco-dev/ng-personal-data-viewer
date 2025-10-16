@@ -1,0 +1,40 @@
+@if (config.dataType === 'text') {
+  @if (config.field === 'name') {
+    <div class="table-cell__name">
+      <strong>{{ person.name }}</strong>
+    </div>
+  } @else {
+    <span class="table-cell__text">{{ getPersonFieldValue(config.field) }}</span>
+  }
+} @else if (config.dataType === 'tags') {
+  @if (config.field === 'piiTypes') {
+    <div class="table-cell__tags">
+      @for (piiType of utilsService.getPIIKeys(person); track piiType) {
+        <p-tag
+          [value]="piiType"
+          [severity]="getPIITypeSeverity(piiType)"
+          styleClass="table-cell__tag">
+        </p-tag>
+      }
+    </div>
+  }
+} @else if (config.dataType === 'count') {
+  @if (config.field === 'dataSourcesCount') {
+    <div class="table-cell__count">
+      <span class="table-cell__count-number">{{ utilsService.getDataSourcesCount(person) }}</span>
+    </div>
+  }
+} @else if (config.dataType === 'actions') {
+  @if (showActions) {
+    <div class="table-cell__actions">
+      <p-button 
+        icon="pi pi-eye" 
+        [text]="true" 
+        severity="info"
+        (onClick)="onViewClick()"
+        pTooltip="View Details"
+        styleClass="table-cell__action-btn">
+      </p-button>
+    </div>
+  }
+}
